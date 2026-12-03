@@ -72,13 +72,19 @@ export class Radio extends EventEmitter {
    * @returns {Promise<void>}
    */
   async #setStation(index) {
-    this.#currentStation = index
-    // Animate knob
-    this.#currentRotation = degreePerStation * index
+    const stationCount = stations.length
+    const stationIndex = ((index % stationCount) + stationCount) % stationCount
+    this.#currentStation = stationIndex
+    // Animate knob: turn the shortest way and accumulate rotation (allows full 360°)
+    const targetAngle = degreePerStation * stationIndex
+    const currentAngle = this.#currentRotation
+    let delta = (((targetAngle - currentAngle) % 360) + 360) % 360
+    if (delta > 180) delta -= 360
+    this.#currentRotation = currentAngle + delta
     this.knob.style.transform = `rotate(${this.#currentRotation}deg)`
     await this.#updateDisplay()
-    history.pushState(null, "", `#${stations[index].slug}`);
-    this.emit('station-changed', index, stations[index])
+    history.pushState(null, "", `#${stations[stationIndex].slug}`);
+    this.emit('station-changed', stationIndex, stations[stationIndex])
   }
 
   /**
