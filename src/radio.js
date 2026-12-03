@@ -5,7 +5,11 @@ import contactMd from './content/contact.md?raw'
 import samplesMd from './content/samples.md?raw'
 import referencesMd from './content/references.md?raw'
 
-const delay = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
+/**
+ * @param {number} time
+ * @returns {Promise<unknown>}
+ */
+const delay = (time) => new Promise((resolve) => setTimeout(resolve, time))
 
 export const stations = [
   { label: 'Leistungen', content: await marked.parse(servicesMd) },
@@ -22,7 +26,12 @@ const degreePerStation = 360 / stations.length
 const minAngle = -180
 const maxAngle = 180
 
-function getAngleFromMouse(element: Element, event: MouseEvent) {
+/**
+ * @param {Element} element
+ * @param {MouseEvent} event
+ * @returns {number}
+ */
+function getAngleFromMouse(element, event) {
   const rect = element.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
@@ -38,16 +47,19 @@ function getAngleFromMouse(element: Element, event: MouseEvent) {
 }
 
 export class Radio extends EventEmitter {
+  /** @type {number} */
   #currentStation = 0
+  /** @type {number} */
   #currentRotation = 0
-  #dragInfo: null | { x: number, y: number } = null
+  /** @type {null | { x: number, y: number }} */
+  #dragInfo = null
 
-  get speaker () { return document.getElementById('radio-speaker') as HTMLElement }
-  get knob () { return document.getElementById('knob-indicator-container') as HTMLElement }
-  get indicatorContainer () { return document.getElementById('knob-indicator-container') as HTMLElement }
-  get indicator () { return document.getElementById('wave-indicator') as HTMLElement }
-  get waveBand () { return document.querySelector('.wave-band') as HTMLElement }
-  get stationIndicators () { return document.querySelector('.station-indicators') as HTMLElement }
+  get speaker () { return /** @type {HTMLElement} */ (document.getElementById('radio-speaker')) }
+  get knob () { return /** @type {HTMLElement} */ (document.getElementById('knob-indicator-container')) }
+  get indicatorContainer () { return /** @type {HTMLElement} */ (document.getElementById('knob-indicator-container')) }
+  get indicator () { return /** @type {HTMLElement} */ (document.getElementById('wave-indicator')) }
+  get waveBand () { return /** @type {HTMLElement} */ (document.querySelector('.wave-band')) }
+  get stationIndicators () { return /** @type {HTMLElement} */ (document.querySelector('.station-indicators')) }
 
   constructor () {
     super()
@@ -55,7 +67,11 @@ export class Radio extends EventEmitter {
     this.#updateDisplay()
   }
 
-  async #setStation(index: number) {
+  /**
+   * @param {number} index
+   * @returns {Promise<void>}
+   */
+  async #setStation(index) {
     this.#currentStation = index
     // Animate knob
     this.#currentRotation = degreePerStation * index
@@ -65,6 +81,9 @@ export class Radio extends EventEmitter {
     this.emit('station-changed', index, stations[index])
   }
 
+  /**
+   * @returns {Promise<void>}
+   */
   async #updateDisplay () {
     // Animate speaker text
     this.speaker.style.opacity = '0.9'
@@ -142,6 +161,9 @@ export class Radio extends EventEmitter {
   })
   }
 
+  /**
+   * @returns {Promise<void>}
+   */
   async loadStationFromHash() {
     const hash = window.location.hash.replace("#", "")
     const index = stations.findIndex(station => station.slug === hash)

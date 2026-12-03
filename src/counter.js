@@ -1,6 +1,12 @@
-export function setupCounter(element: HTMLButtonElement) {
+/**
+ * @param {HTMLButtonElement} element
+ */
+export function setupCounter(element) {
   let counter = 0
-  const setCounter = (count: number) => {
+  /**
+   * @param {number} count
+   */
+  const setCounter = (count) => {
     counter = count
     element.innerHTML = `count is ${counter}`
   }

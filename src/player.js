@@ -6,7 +6,7 @@ export async function loadAudioFiles() {
 
     const list = document.getElementById("audio-list")
     if (!list) throw new Error('could not find audio list element')
-    const player = document.getElementById("audio-player") as HTMLAudioElement
+    const player = /** @type {HTMLAudioElement} */ (document.getElementById("audio-player"))
     if (!player) throw new Error('could not find player element')
 
     list.innerHTML = ""

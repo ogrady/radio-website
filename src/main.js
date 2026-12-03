@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import { Radio } from './radio.js'
 import * as player from './player.js'
 

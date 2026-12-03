@@ -8,10 +8,13 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
+
+    /* JavaScript with JSDoc type checking */
+    "allowJs": true,
+    "checkJs": true,
 
     /* Linting */
     "strict": true,
